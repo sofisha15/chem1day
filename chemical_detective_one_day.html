@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5b263b">
+<title>Химический детектив — интенсив за 1 день</title>
+<style>
+:root{--bg:#f6f1eb;--paper:#fffdfa;--ink:#282329;--muted:#746b70;--wine:#6b2e46;--wine2:#8b4961;--line:#e8dce0;--green:#2f725b;--red:#a33c42;--gold:#b17a32}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(130deg,#4e2035,#82465c);color:#fff;padding:30px 20px 26px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}header .wrap{padding:0 4px}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:11px;opacity:.8;font-weight:700}
+h1{font-size:clamp(29px,6vw,46px);line-height:1.08;margin:10px 0}
+header p{max-width:700px;color:#f5e9ed;margin:12px 0 0}
+.progressbox{margin-top:22px;background:#ffffff25;border-radius:12px;padding:12px 14px}
+.progressline{height:8px;background:#ffffff40;border-radius:9px;overflow:hidden;margin-top:8px}
+#progress{height:100%;width:0;background:#f4d6a5;transition:.25s}
+nav{position:sticky;top:0;z-index:5;background:#fffdfaee;backdrop-filter:blur(12px);border-bottom:1px solid var(--line);overflow:auto;white-space:nowrap}
+nav .wrap{display:flex;gap:7px;padding-top:9px;padding-bottom:9px}
+nav a{font-size:13px;color:var(--wine);text-decoration:none;padding:7px 10px;border-radius:20px;background:#f5edf0}
+main{padding:22px 0 70px}
+section{scroll-margin-top:72px;margin:18px 0;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 5px 18px #4e203508}
+h2{font-size:23px;margin:0 0 8px;color:var(--wine)}h3{font-size:17px;margin:20px 0 7px}
+.lead{color:var(--muted);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.tile{background:#faf5f5;border:1px solid var(--line);border-radius:13px;padding:14px}
+.tile b{color:var(--wine)}
+.formula{background:#f5edf0;border-left:4px solid var(--wine2);padding:12px 14px;border-radius:8px;margin:10px 0;font-size:17px}
+.note{background:#fff7e9;border:1px solid #f0dfc2;padding:12px 14px;border-radius:10px;margin:12px 0}
+.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+button{border:0;background:var(--wine);color:#fff;border-radius:10px;padding:10px 15px;font:inherit;font-weight:650;cursor:pointer}
+button.secondary{background:#f1e7eb;color:var(--wine);border:1px solid var(--line)}
+button:active{transform:scale(.98)}
+input,select{font:inherit;border:1px solid #d9c9d0;border-radius:9px;padding:9px 10px;background:#fff;max-width:100%}
+label{display:block;margin:10px 0 5px;font-weight:600}
+.quiz{border:1px solid var(--line);border-radius:13px;padding:15px;margin:12px 0}
+.options{display:grid;gap:8px;margin:10px 0}
+.option{background:#fff;border:1px solid var(--line);color:var(--ink);text-align:left;font-weight:500}
+.option.selected{border-color:var(--wine);background:#f8eff2}
+.feedback{min-height:24px;margin:8px 0 0;font-size:14px}
+.small{font-size:13px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:10px 0}
+td,th{border:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}
+th{background:#f5edf0;color:var(--wine)}
+details{border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:9px 0}
+summary{cursor:pointer;font-weight:650;color:var(--wine)}
+.task{background:#f9f5f1;border-radius:12px;padding:15px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){section{padding:17px}table{font-size:12px}td,th{padding:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">однодневный тренажёр · химия</div>
+<h1>Химический детектив</h1>
+<p>Научись распутывать задачи на неизвестные вещества: находить подсказки в условиях, вычислять формулы, составлять реакции и проверять себя.</p>
+<div class="progressbox"><div><b id="done">0 из 6 блоков пройдено</b><span style="float:right;font-size:12px">Твой прогресс</span></div><div class="progressline"><div id="progress"></div></div></div>
+</div></header>
+<nav><div class="wrap">
+<a href="#plan">План дня</a><a href="#method">Алгоритм</a><a href="#math">Расчёты</a><a href="#clues">Подсказки</a><a href="#equations">Реакции</a><a href="#practice">Тренажёр</a><a href="#boss">Твоя задача</a>
+</div></nav>
+<main class="wrap">
+<section id="plan">
+<h2>1. План на один день</h2><p class="lead">Не пытайся заучить сотни реакций. Цель — освоить повторяемый способ рассуждения.</p>
+<div class="grid">
+<div class="tile"><b>09:00–09:45 · Основа</b><br>Моль, молярная масса, объём газа, уравнивание.</div>
+<div class="tile"><b>09:55–10:45 · Анализ условия</b><br>Выделяй подсказки, определяй возможные газы и классы веществ.</div>
+<div class="tile"><b>11:00–12:00 · Цепочки</b><br>Степени окисления, электронный баланс, типовые реакции.</div>
+<div class="tile"><b>13:00–14:00 · Расчёты</b><br>Переход масса → моль → коэффициенты → масса/объём.</div>
+<div class="tile"><b>14:15–15:15 · Практика</b><br>Решай короткие задачи без подсказок, затем разбирай ошибки.</div>
+<div class="tile"><b>15:30–16:30 · Большая задача</b><br>Разбирай свою задачу по алгоритму, не угадывая вещества.</div>
+<div class="tile"><b>17:00–17:40 · Контроль</b><br>Смешанный тест и повтор слабых мест.</div>
+</div>
+<div class="note">Каждые 40–50 минут делай короткий перерыв. Если какой-то блок не усвоен, лучше сократить количество задач, а не проскочить непонятную тему.</div>
+<button onclick="mark('plan',this)">Отметить план</button>
+</section>
+
+<section id="method">
+<h2>2. Универсальный алгоритм</h2><p class="lead">Порядок действий почти всегда один и тот же. Не начинай с угадывания металла.</p>
+<ol>
+<li><b>Выпиши все данные с единицами.</b> Массы, объёмы, условия «избыток», цвет, запах, токсичность.</li>
+<li><b>Переведи известные количества в моли.</b> Масса — через молярную массу; газ — через молярный объём или уравнение состояния, если условия заданы.</li>
+<li><b>Расшифруй качественные признаки.</b> Цвет и запах дают кандидатов, но сами по себе не доказывают ответ.</li>
+<li><b>Запиши возможные формулы.</b> Используй степени окисления и условие о высшем хлориде/оксиде.</li>
+<li><b>Составь и уравняй реакции.</b> Только после этого используй коэффициенты для расчётов.</li>
+<li><b>Проверь обе реакции одновременно.</b> Одна и та же формула продукта должна подходить к обеим частям условия.</li>
+<li><b>Сделай проверку масс и атомов.</b> Если не сходится, вернись к формуле или коэффициентам.</li>
+</ol>
+<div class="formula"><b>Главный принцип:</b> одна подсказка предлагает гипотезу; несколько независимых подсказок подтверждают вещество.</div>
+<button onclick="mark('method',this)">Я запомнила алгоритм</button>
+</section>
+
+<section id="math">
+<h2>3. Расчёты, без которых задачу не решить</h2>
+<h3>Количество вещества</h3>
+<div class="formula">n = m / M</div>
+<p>n — моль; m — граммы; M — г/моль. Например, 10 г вещества с M = 20 г/моль: n = 10/20 = 0,5 моль.</p>
+<h3>Газы</h3>
+<div class="formula">n = V / V<sub>m</sub></div>
+<p>При нормальных условиях в школьных задачах обычно используют V<sub>m</sub> = 22,4 л/моль. Но сначала проверь, какие условия указаны в задаче. Если их нет, нельзя автоматически считать, что газ измерен при н.у.</p>
+<h3>Плотность газа</h3>
+<div class="formula">D(A по B) = M(A) / M(B)</div>
+<p>Если газы сравниваются при одинаковых температуре и давлении, равные плотности означают равные молярные массы. Например, M(N₂) = 28 г/моль и M(CO) = 28 г/моль.</p>
+<h3>Расчёт по уравнению</h3>
+<p>Коэффициенты в уравнении — это отношения количеств вещества, а не масс.</p>
+<div class="formula">aA + bB → cC &nbsp; значит &nbsp; n(A):n(B):n(C) = a:b:c</div>
+<div class="grid">
+<div class="tile"><b>Пример</b><br>2H₂ + O₂ → 2H₂O<br>Если n(O₂) = 0,3 моль, то n(H₂O) = 0,6 моль.</div>
+<div class="tile"><b>Частая ошибка</b><br>Нельзя сравнивать 2 г одного вещества и 2 г другого как одинаковое количество частиц. Сначала переводи в моли.</div>
+</div>
+<h3>Мини-калькулятор</h3>
+<div class="grid">
+<div><label for="mass">Масса, г</label><input id="mass" type="number" value="10" step="any"></div>
+<div><label for="molar">Молярная масса, г/моль</label><input id="molar" type="number" value="20" step="any"></div>
+</div>
+<p id="calcResult" class="formula">n = 0,5 моль</p>
+<button class="secondary" onclick="calc()">Посчитать n</button>
+<h3>Потренируй расчёт</h3>
+<div class="quiz" id="qcalc"><b>Сколько моль содержится в 5,6 г CO? (M(CO)=28 г/моль)</b><div class="options">
+<button class="option" onclick="answer('qcalc',this,false,'0,2 моль: 5,6 ÷ 28 = 0,2.')">0,5 моль</button>
+<button class="option" onclick="answer('qcalc',this,true,'Верно: 5,6 ÷ 28 = 0,2 моль.')">0,2 моль</button>
+<button class="option" onclick="answer('qcalc',this,false,'Сначала раздели массу на молярную массу.')">2 моль</button>
+</div><div class="feedback"></div></div>
+<button onclick="mark('math',this)">Блок расчётов пройден</button>
+</section>
+
+<section id="clues">
+<h2>4. Как читать химические подсказки</h2><p class="lead">Это не список готовых ответов, а набор кандидатов. Всегда проверяй их по остальным данным.</p>
+<table><tr><th>Признак</th><th>Возможный кандидат</th><th>Что важно помнить</th></tr>
+<tr><td>Жёлто-зелёный газ</td><td>Хлор, Cl₂</td><td>Характерная окраска; токсичен. Не путай с другими окрашенными газами.</td></tr>
+<tr><td>Резкий запах, бинарный газ</td><td>Например, H₂S или HCl</td><td>Запах не уникален. Учитывай, с чем газ реагирует и какие продукты появляются.</td></tr>
+<tr><td>Ядовитый газ с M = 28</td><td>Возможен CO</td><td>Молярная масса сама по себе не доказывает формулу: есть и другие газы с M = 28.</td></tr>
+<tr><td>Газ с M = 28 в составе воздуха</td><td>N₂</td><td>Азот — основной компонент воздуха; сравни молярные массы.</td></tr>
+<tr><td>Высший хлорид</td><td>Хлорид, где металл имеет максимальную характерную степень окисления</td><td>Например, для металла со степенью +3 формула часто MCl₃, но проверяй химический контекст.</td></tr>
+<tr><td>Оксид металла</td><td>Формула зависит от степени окисления</td><td>Для M(+2) обычно MO; для M(+3) — M₂O₃.</td></tr></table>
+<div class="note"><b>Важно:</b> никогда не определяй газ по одному только запаху. Не нюхай вещества в реальной жизни — запахи в задачах являются текстовыми подсказками, а многие газы опасны.</div>
+<h3>Степени окисления: быстрый способ</h3>
+<ul><li>В простом веществе степень окисления равна 0.</li><li>У кислорода обычно −2, у водорода обычно +1.</li><li>У галогенов в бинарных солях обычно −1.</li><li>Сумма степеней окисления в нейтральном соединении равна 0.</li></ul>
+<div class="quiz" id="qox"><b>Какова степень окисления металла в MCl₃, если хлор имеет −1?</b><div class="options">
+<button class="option" onclick="answer('qox',this,false,'Три атома хлора дают суммарно −3.')">+1</button>
+<button class="option" onclick="answer('qox',this,true,'Верно: x + 3(−1) = 0, значит x = +3.')">+3</button>
+<button class="option" onclick="answer('qox',this,false,'Соединение нейтрально, сумма должна быть нулём.')">−3</button>
+</div><div class="feedback"></div></div>
+<button onclick="mark('clues',this)">Блок подсказок пройден</button>
+</section>
+
+<section id="equations">
+<h2>5. Как составлять реакции</h2>
+<p class="lead">Сначала определи реагенты и вероятные продукты, затем расставь коэффициенты. Индексы в формулах не меняют ради уравнивания.</p>
+<h3>Метод электронного баланса</h3>
+<div class="formula">Окисление: степень окисления повышается, частица отдаёт e⁻.<br>Восстановление: степень окисления понижается, частица принимает e⁻.</div>
+<p>Пример: Zn + CuSO₄ → ZnSO₄ + Cu. Цинк: 0 → +2 (отдаёт 2e⁻); медь: +2 → 0 (принимает 2e⁻). Электроны уравнялись, коэффициенты 1:1:1:1.</p>
+<h3>Проверка уравнения</h3>
+<ul><li>Одинаковое число атомов каждого элемента слева и справа.</li><li>Сохранён заряд, если уравнение ионное.</li><li>Коэффициенты — наименьшие целые числа.</li><li>Условия реакции не противоречат продуктам.</li></ul>
+<div class="quiz" id="qbal"><b>Какое уравнение правильно уравнено?</b><div class="options">
+<button class="option" onclick="answer('qbal',this,false,'Слева два атома водорода, справа — два, но кислорода тоже должен быть один: верная запись ниже.')">H₂ + O₂ → H₂O</button>
+<button class="option" onclick="answer('qbal',this,true,'Да: слева и справа по 4 H и 2 O.')">2H₂ + O₂ → 2H₂O</button>
+<button class="option" onclick="answer('qbal',this,false,'Число атомов кислорода не совпадает.')">H₂ + 2O₂ → H₂O</button>
+</div><div class="feedback"></div></div>
+<button onclick="mark('equations',this)">Блок реакций пройден</button>
+</section>
+
+<section id="practice">
+<h2>6. Тренажёр: думай как составитель решения</h2><p class="lead">Отвечай до открытия объяснения. Если ошиблась — выясни, на каком шаге сломалась логика.</p>
+<div class="quiz" id="qp1"><b>1. Вещество массой 16 г имеет M = 32 г/моль. Найди количество вещества.</b><div class="options">
+<button class="option" onclick="answer('qp1',this,true,'n = 16/32 = 0,5 моль.')">0,5 моль</button><button class="option" onclick="answer('qp1',this,false,'Используй n = m/M.')">2 моль</button><button class="option" onclick="answer('qp1',this,false,'Проверь деление 16 на 32.')">16 моль</button></div><div class="feedback"></div></div>
+<div class="quiz" id="qp2"><b>2. При н.у. объём газа равен 0,448 л. Сколько это моль?</b><div class="options">
+<button class="option" onclick="answer('qp2',this,false,'Раздели 0,448 на 22,4.')">0,2 моль</button><button class="option" onclick="answer('qp2',this,true,'0,448/22,4 = 0,02 моль.')">0,02 моль</button><button class="option" onclick="answer('qp2',this,false,'Это слишком много для такого объёма.')">2 моль</button></div><div class="feedback"></div></div>
+<div class="quiz" id="qp3"><b>3. В оксиде E₂O₃ кислород имеет −2. Какова степень окисления E?</b><div class="options">
+<button class="option" onclick="answer('qp3',this,false,'Три кислорода дают −6; два атома E должны дать +6 вместе.')">+2</button><button class="option" onclick="answer('qp3',this,true,'2x − 6 = 0, поэтому x = +3.')">+3</button><button class="option" onclick="answer('qp3',this,false,'Сумма степеней окисления в оксиде равна нулю.')">+6</button></div><div class="feedback"></div></div>
+<div class="quiz" id="qp4"><b>4. По уравнению 2A + B → A₂B, сколько моль A₂B получится из 0,6 моль A при избытке B?</b><div class="options">
+<button class="option" onclick="answer('qp4',this,true,'2 моль A дают 1 моль A₂B, значит 0,6 моль A дадут 0,3 моль продукта.')">0,3 моль</button><button class="option" onclick="answer('qp4',this,false,'Коэффициент A вдвое больше коэффициента продукта.')">0,6 моль</button><button class="option" onclick="answer('qp4',this,false,'Сверь отношение 2:1.')">1,2 моль</button></div><div class="feedback"></div></div>
+<div class="quiz" id="qp5"><b>5. Два газа имеют одинаковую плотность при одинаковых условиях. Что можно заключить?</b><div class="options">
+<button class="option" onclick="answer('qp5',this,false,'Одинаковая плотность не означает одинаковый состав.')">Это одно и то же вещество</button><button class="option" onclick="answer('qp5',this,true,'При одинаковых T и p плотность пропорциональна молярной массе.')">Их молярные массы равны</button><button class="option" onclick="answer('qp5',this,false,'Объём зависит от количества вещества и условий.')">У них всегда одинаковые объёмы</button></div><div class="feedback"></div></div>
+<button onclick="mark('practice',this)">Тренажёр пройден</button>
+</section>
+
+<section id="boss">
+<h2>7. Большая задача — твой финальный уровень</h2>
+<p class="lead">Вот условие, которое ты принесла. Не пытайся сразу назвать все вещества. Раскладывай условие на независимые факты.</p>
+<div class="task">Высший хлорид A металла X массой 2,655 г смешивают с избытком бинарного газа Б с резким запахом (реакция 1). Образуются желтовато-зелёный газ В объёмом 156,8 мл, бинарное соединение Г и 1,531 г газообразной кислоты Д. Такую же массу Г можно получить взаимодействием 1,118 г оксида Е с избытком углерода в атмосфере простого газа Ж, входящего в состав воздуха (реакция 2); второй продукт — ядовитый газ З. Степени окисления металла X в A и E равны, плотности газов Ж и З одинаковы. Определить A–З и X, записать уравнения.</div>
+<h3>Раздели подсказки</h3>
+<details><summary>Подсказка 1 — цвет газа</summary>Жёлто-зелёный газ в школьной химии — сильная подсказка на Cl₂. Значит, в реакции 1 должен выделяться хлор. Спроси себя: какой реагент способен окислить хлорид-ионы до Cl₂?</details>
+<details><summary>Подсказка 2 — равные плотности</summary>При одинаковых условиях равные плотности означают равные молярные массы. Газ Ж — простое вещество из воздуха; газ З — ядовитый продукт реакции углерода. Сопоставь возможные молярные массы, но не делай вывод только по одному признаку.</details>
+<details><summary>Подсказка 3 — две реакции связаны</summary>Продукт Г один и тот же в обеих реакциях. Сначала попробуй понять, какой бинарный продукт может образоваться из оксида E и углерода. Затем используй ту же формулу Г в первой реакции.</details>
+<details><summary>Подсказка 4 — расчётный контроль</summary>Переведи 156,8 мл газа в литры и моли, если условия соответствуют н.у. Рассчитай количество вещества исходного хлорида через его предполагаемую формулу. Отношение количеств должно совпасть с коэффициентами уравнения.</details>
+<div class="note"><b>Стратегия:</b> составь таблицу кандидатов, затем проверь атомный баланс и обе массы. Если вещество подходит только к одной реакции, ответ ещё не найден.</div>
+<h3>Таблица для собственного решения</h3>
+<table><tr><th>Обозначение</th><th>Моя гипотеза</th><th>Чем проверю</th></tr>
+<tr><td>В</td><td><input placeholder="формула газа"></td><td>Цвет и объём</td></tr>
+<tr><td>Ж и З</td><td><input placeholder="формулы газов"></td><td>Молярные массы и условие воздуха</td></tr>
+<tr><td>Г</td><td><input placeholder="формула продукта"></td><td>Обе реакции и масса</td></tr>
+<tr><td>X, A, E</td><td><input placeholder="металл и формулы"></td><td>Степени окисления и расчёт</td></tr>
+<tr><td>Б и Д</td><td><input placeholder="формулы газа и кислоты"></td><td>Состав реакции 1</td></tr></table>
+<p class="small">В этой версии сайта финальная задача оставлена как самостоятельное расследование: это позволяет проверить, действительно ли ты научилась выводить ответ, а не просто запомнила готовую комбинацию.</p>
+<button onclick="mark('boss',this)">Я разобрала финальную задачу</button>
+</section>
+<section>
+<h2>Финальный чек-лист</h2>
+<div id="checks">
+<label><input type="checkbox"> Умею переводить массу в моли.</label>
+<label><input type="checkbox"> Умею переводить объём газа в моли и проверяю условия.</label>
+<label><input type="checkbox"> Умею находить степень окисления по формуле.</label>
+<label><input type="checkbox"> Умею уравнивать ОВР и обычные реакции.</label>
+<label><input type="checkbox"> Использую коэффициенты как мольные отношения.</label>
+<label><input type="checkbox"> Проверяю один и тот же продукт по обеим реакциям.</label>
+<label><input type="checkbox"> Проверяю ответ по массе, объёму и сохранению атомов.</label>
+</div>
+</section>
+</main>
+<footer>Химический детектив · автономный учебный сайт · работает без интернета</footer>
+<script>
+const completed=new Set();
+function mark(id,btn){if(!completed.has(id)){completed.add(id);btn.textContent='Пройдено ✓';btn.style.background='#2f725b';updateProgress()}else{btn.textContent='Уже отмечено ✓'}}
+function updateProgress(){document.getElementById('done').textContent=completed.size+' из 6 блоков пройдено';document.getElementById('progress').style.width=(completed.size/6*100)+'%'}
+function answer(id,btn,correct,msg){const box=document.getElementById(id);box.querySelectorAll('.option').forEach(b=>{b.disabled=true;b.style.opacity='.65'});btn.style.opacity='1';btn.style.borderColor=correct?'#2f725b':'#a33c42';btn.style.background=correct?'#edf7f1':'#fff0f0';const f=box.querySelector('.feedback');f.textContent=(correct?'Верно. ':'Пока нет. ')+msg;f.className='feedback '+(correct?'good':'bad')}
+function calc(){const m=Number(document.getElementById('mass').value),M=Number(document.getElementById('molar').value);const out=document.getElementById('calcResult');if(m<0||M<=0||!Number.isFinite(m)||!Number.isFinite(M)){out.textContent='Введи массу ≥ 0 и молярную массу > 0.';return}out.textContent='n = '+(m/M).toLocaleString('ru-RU',{maximumFractionDigits:5})+' моль'}
+</script>
+</body></html>
